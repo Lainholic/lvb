@@ -1,0 +1,57 @@
+{
+  "output_dir": "output",
+  "comfy": {
+    "url": "http://127.0.0.1:8188",
+    "dir": "YOUR_COMFYUI_DIR",
+    "python": "YOUR_COMFYUI_DIR\\.venv\\Scripts\\python.exe",
+    "log": "logs\\comfyui.log"
+  },
+  "promptmill": {
+    "url": "http://127.0.0.1:7610",
+    "launcher": "%USERPROFILE%\\PromptMill\\launch-promptmill-gpu.ps1",
+    "image_target": "[Image] SDXL",
+    "video_target": "[Video] Wan2.2",
+    "stop_before_video_if_started": true,
+    "log": "logs\\promptmill.log"
+  },
+  "instructions": {
+    "image": "prompts\\image_instruction.txt",
+    "video": "prompts\\video_instruction.txt"
+  },
+  "tagger": {
+    "python": "YOUR_TAGGER_VENV_PYTHON",
+    "script": "tagger\\tag.py"
+  },
+  "image": {
+    "workflow": "workflows\\image_workflow_api.json",
+    "width": 768,
+    "height": 1344,
+    "steps": 28,
+    "cfg": 6.0,
+    "sampler": "euler_ancestral",
+    "scheduler": "normal",
+    "save_prefix": "hangul2video/img",
+    "negative": "bad quality, worst quality, lowres, blurry, watermark, text, signature, bad anatomy, extra digits, jpeg artifacts, child, loli, chibi, multiple views, split screen",
+    "negative_no_people": "1girl, 1boy, human, person, woman, man"
+  },
+  "video": {
+    "high_model": "YOUR_WAN_I2V_HIGH_MODEL.gguf",
+    "low_model": "YOUR_WAN_I2V_LOW_MODEL.gguf",
+    "text_encoder": "YOUR_UMT5_TEXT_ENCODER.safetensors",
+    "vae": "wan_2.1_vae.safetensors",
+    "width": 480,
+    "height": 848,
+    "frames": 81,
+    "fps": 16,
+    "steps": 6,
+    "switch_step": 3,
+    "cfg": 1.0,
+    "shift": 5.0,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "save_prefix": "hangul2video/video",
+    "timeout_minutes": 60,
+    "style_suffix": "Consistent 2D anime illustration, flat cel shading, the same art style, colors and character design as the start image throughout.",
+    "negative": "camera shake, handheld, shaky camera, flicker, flickering, style change, photorealistic, realistic, photo, realistic fur, fur detail, 3D render, CGI, color change, changes size, extra characters, duplicate, blurry, distorted, bad anatomy, extra limbs, deformed, text, watermark, scene change"
+  }
+}

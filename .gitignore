@@ -1,0 +1,21 @@
+# Local runtime files
+config.json
+output/
+logs/
+*.bak
+*.bak*
+*.log
+
+# Python / venv
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Downloaded models
+tagger/models/
+*.safetensors
+*.gguf
+*.onnx
+*.ckpt
+*.pt

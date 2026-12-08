@@ -1,0 +1,144 @@
+{
+ "1": {
+  "class_type": "CheckpointLoaderSimple",
+  "inputs": {
+   "ckpt_name": "YOUR_SDXL_CHECKPOINT.safetensors"
+  }
+ },
+ "2": {
+  "class_type": "LoraLoader",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "clip": [
+    "1",
+    1
+   ],
+   "lora_name": "illustriousXLv01_stabilizer_v1.198.safetensors",
+   "strength_model": 0.45,
+   "strength_clip": 0.45
+  }
+ },
+ "3": {
+  "class_type": "CLIPSetLastLayer",
+  "inputs": {
+   "clip": [
+    "11",
+    1
+   ],
+   "stop_at_clip_layer": -2
+  }
+ },
+ "4": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    0
+   ],
+   "text": "masterpiece, best quality, 1girl, solo, adult woman"
+  }
+ },
+ "5": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    0
+   ],
+   "text": "bad quality, worst quality, lowres, blurry, watermark, text, signature, bad anatomy, extra digits, jpeg artifacts, child, loli, chibi"
+  }
+ },
+ "6": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 832,
+   "height": 1216,
+   "batch_size": 1
+  }
+ },
+ "7": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "11",
+    0
+   ],
+   "positive": [
+    "4",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "6",
+    0
+   ],
+   "seed": 1,
+   "steps": 28,
+   "cfg": 6.0,
+   "sampler_name": "euler_ancestral",
+   "scheduler": "normal",
+   "denoise": 1.0
+  }
+ },
+ "8": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "7",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "9": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "8",
+    0
+   ],
+   "filename_prefix": "hangul2video/img"
+  }
+ },
+ "10": {
+  "class_type": "LoraLoader",
+  "inputs": {
+   "model": [
+    "2",
+    0
+   ],
+   "clip": [
+    "2",
+    1
+   ],
+   "lora_name": "USNR_STYLE_ILL_V1_lokr3-000024.safetensors",
+   "strength_model": 0.6,
+   "strength_clip": 0.6
+  }
+ },
+ "11": {
+  "class_type": "LoraLoader",
+  "inputs": {
+   "model": [
+    "10",
+    0
+   ],
+   "clip": [
+    "10",
+    1
+   ],
+   "lora_name": "add-detail-xl.safetensors",
+   "strength_model": 0.5,
+   "strength_clip": 0.5
+  }
+ }
+}
